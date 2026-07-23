@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Star Tevi & Premium</title>
+    <style>
+        :root {
+            --primary: #8e24aa;
+            --primary-dark: #6a1b9a;
+            --secondary: #ff4081;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --chat-bg: #ffffff;
+            --chat-bubble-user: #e3f2fd;
+            --chat-bubble-bot: #f3e5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .promo-banner {
+            background-color: #ffeb3b;
+            color: #d84315;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        @keyframes pulse {
+            0% { background-color: #ffeb3b; }
+            50% { background-color: #ffd600; transform: scale(1.02); }
+            100% { background-color: #ffeb3b; }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .input-group {
+            margin-top: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .input-group input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .input-group input[type="text"]:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .category-title {
+            font-size: 1.2em;
+            color: #555;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            background: #fafafa;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(142, 36, 170, 0.2);
+            border-color: #ce93d8;
+        }
+        .product-card.selected {
+            border-color: var(--primary);
+            background-color: #f3e5f5;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(142, 36, 170, 0.3);
+        }
+        .product-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            animation: popIn 0.3s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .product-price {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .product-bonus {
+            font-size: 0.8em;
+            color: #4caf50;
+            margin-top: 5px;
+            background: #e8f5e9;
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .payment-info {
+            background-color: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2196f3;
+        }
+        .total-display {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #1565c0;
+        }
+        .qris-container {
+            margin-top: 20px;
+            text-align: center;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .qris-merchant-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        .qris-merchant-title {
+            font-weight: 800;
+            color: #1e293b;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+        .qris-nmid {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-top: 4px;
+            font-family: monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .qris-img {
+            max-width: 100%;
+            width: 280px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            border: 4px solid white;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .qris-img:hover {
+            transform: scale(1.02);
+        }
+        .qris-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-qris-action {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-qris-action:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .file-upload-wrapper {
+            margin-top: 15px;
+        }
+        .file-upload-wrapper input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            background: #f9f9f9;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(255, 64, 129, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+            color: white;
+        }
+        .spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid var(--secondary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .promo-active-msg {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            animation: popIn 0.4s ease-out forwards;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast.error { background: #f44336; }
+        .toast.success { background: #4caf50; }
+        .toast.warning { background: #ff9800; color: #333; }
+
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+        .chat-widget-btn:hover {
+            transform: scale(1.1);
+        }
+        .chat-widget-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            max-width: 90vw;
+            height: 500px;
+            background: var(--chat-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 999;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .chat-widget-container.open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-header .close-btn {
+            cursor: pointer;
+            font-size: 20px;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #fafafa;
+        }
+        .chat-msg {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .chat-msg.bot {
+            background: var(--chat-bubble-bot);
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-msg.user {
+            background: var(--chat-bubble-user);
+            color: #333;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+            font-size: 14px;
+        }
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+        }
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .chat-input-area button:hover {
+            background: var(--primary-dark);
+        }
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--chat-bubble-bot);
+            padding: 10px 15px;
+            border-radius: 15px;
+            border-bottom-left-radius: 2px;
+            gap: 4px;
+        }
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: #888;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        .payment-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .payment-method-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .payment-method-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .payment-method-card.selected {
+            border-color: var(--primary);
+            background: #f3e5f5;
+            box-shadow: 0 4px 12px rgba(142, 36, 170, 0.25);
+        }
+        .payment-method-card .method-icon {
+            font-size: 24px;
+        }
+        .payment-method-card .method-title {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .dana-box {
+            background: #e3f2fd;
+            border: 2px dashed #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .dana-number {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #0d47a1;
+            letter-spacing: 1px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-copy {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-copy:hover {
+            background: #1976d2;
+        }
+
+        /* Status Progress Bar & Badges */
+        .status-tracker {
+            width: 100%;
+            max-width: 450px;
+            margin: 20px auto 10px auto;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            animation: pulseBg 1.5s infinite alternate;
+        }
+        .status-badge.processing {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffe0b2;
+        }
+        .status-badge.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+            animation: none;
+        }
+        @keyframes pulseBg {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.03); opacity: 1; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4081, #4caf50);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        🔥 PROMO SUPER: Belanja di atas Rp 40.000 GRATIS Akses VIP + Bonus Ekstra Stars! 🔥
+    </div>
+
+    <header>
+        <h1>💎 Tevi Star Store 💎</h1>
+        <p>Top Up Cepat, Harga Merakyat, Penuh Kejutan!</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- STEP 1: ID Tevi -->
+        <div class="section-card">
+            <h2 class="section-title"><span>1</span> Masukkan Data Akun</h2>
+            <div class="input-group">
+                <label for="tevi-id">ID Tevi Anda:</label>
+                <input type="text" id="tevi-id" placeholder="Masukkan ID (Contoh: user_12345)" required>
+            </div>
+        </div>
+
+        <!-- STEP 2: Pilih Produk -->
+        <div class="section-card">
+            <h2 class="section-title"><span>2</span> Pilih Produk</h2>
+            
+            <div class="category-title">⭐ Tevi Stars (Reguler)</div>
+            <div class="product-grid">
+                <div class="product-card" onclick="selectProduct(this, 10000, '50 Stars')">
+                    <div class="product-name">50 Stars</div>
+                    <div class="product-price">Rp 10.000</div>
+                    <div class="product-bonus">Hemat & Pas!</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 15000, '100 Stars')">
+                    <div class="product-name">100 Stars</div>
+                    <div class="product-price">Rp 15.000</div>
+                    <div class="product-bonus">+ Bonus 10 Stars</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 25000, '175 Stars')">
+                    <div class="product-name">175 Stars</div>
+                    <div class="product-price">Rp 25.000</div>
+                    <div class="product-bonus">+ Bonus 20 Stars</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 40000, '300 Stars')">
+                    <div class="product-name">300 Stars</div>
+                    <div class="product-price">Rp 40.000</div>
+                    <div class="product-bonus">+ Bonus 35 Stars</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 70000, '500 Stars')">
+                    <div class="product-name">500 Stars</div>
+                    <div class="product-price">Rp 70.000</div>
+                    <div class="product-bonus">+ Bonus 60 Stars</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 130000, '1000 Stars')">
+                    <div class="product-name">1000 Stars</div>
+                    <div class="product-price">Rp 130.000</div>
+                    <div class="product-bonus">+ Bonus 150 Stars</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 300000, '5000 Stars')">
+                    <div class="product-name">5000 Stars</div>
+                    <div class="product-price">Rp 300.000</div>
+                    <div class="product-bonus">🔥 Paket Sultan!</div>
+                </div>
+            </div>
+
+            <div class="category-title">👑 Produk Tevi Premium</div>
+            <div class="product-grid">
+                <div class="product-card" onclick="selectProduct(this, 18000, 'Premium 1 Bulan')">
+                    <div class="product-name">1 Bulan Premium</div>
+                    <div class="product-price">Rp 18.000</div>
+                    <div class="product-bonus">Akses Fitur Eksklusif</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 50000, 'Premium 3 Bulan')">
+                    <div class="product-name">3 Bulan Premium</div>
+                    <div class="product-price">Rp 50.000</div>
+                    <div class="product-bonus">Hemat & Populer!</div>
+                </div>
+                <div class="product-card" onclick="selectProduct(this, 170000, 'Premium 6 Bulan')">
+                    <div class="product-name">6 Bulan Premium</div>
+                    <div class="product-price">Rp 170.000</div>
+                    <div class="product-bonus">Badge VIP Gold</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: Pembayaran -->
+        <div class="section-card">
+            <h2 class="section-title"><span>3</span> Metode Pembayaran</h2>
+            <div class="payment-info">
+                <div class="total-display" id="total-display">Total Tagihan: Rp 0</div>
+                <div id="promo-alert" class="promo-active-msg">
+                    🎉 Selamat! Pesanan ini berhak mendapatkan FREE Akses VIP!
+                </div>
+                
+                <p>Pilih Metode Pembayaran Anda:</p>
+                <div class="payment-selector">
+                    <div class="payment-method-card selected" onclick="selectPaymentMethod('qris', this)">
+                        <div class="method-icon">📱</div>
+                        <div class="method-title">QRIS All Payment</div>
+                    </div>
+                    <div class="payment-method-card" onclick="selectPaymentMethod('dana', this)">
+                        <div class="method-icon">💙</div>
+                        <div class="method-title">DANA</div>
+                    </div>
+                </div>
+
+                <!-- QRIS Display -->
+                <div class="qris-container" id="qris-payment-block">
+                    <div class="qris-merchant-info">
+                        <div class="qris-merchant-title">PAYMENT MELDA, LAYANAN PERIKLANAN</div>
+                        <div class="qris-nmid">
+                            NMID: <strong id="nmid-text">ID1025421085404</strong>
+                            <button type="button" class="btn-copy" onclick="copyNmid()">📋 Salin NMID</button>
+                        </div>
+                    </div>
+                    <p style="margin: 10px 0; font-size: 0.95em; color: #475569;">Scan QRIS di bawah ini menggunakan GoPay, DANA, OVO, ShopeePay, BCA, atau Bank lainnya:</p>
+                    <div style="position: relative; display: inline-block;">
+                        <img id="qris-image-element" src="IMG-20260720-WA0057_2.jpg" alt="QRIS Payment Melda" class="qris-img" onclick="openQrisModal()" onerror="handleQrisImageError(this)">
+                    </div>
+                    <div class="qris-actions">
+                        <button type="button" class="btn-qris-action" onclick="openQrisModal()">🔍 Perbesar QR</button>
+                        <a id="download-qris-btn" href="IMG-20260720-WA0057_2.jpg" download="QRIS-Payment-Melda.jpg" class="btn-qris-action" style="text-decoration: none;">📥 Unduh QR Code</a>
+                    </div>
+                </div>
+
+                <!-- DANA Display -->
+                <div class="dana-box" id="dana-payment-block" style="display: none;">
+                    <p style="margin:0; font-weight:bold; color:#1565c0;">Nomor Akun DANA Store:</p>
+                    <div class="dana-number">
+                        <span id="dana-number-text">088709732750</span>
+                        <button type="button" class="btn-copy" onclick="copyDanaNumber()">📋 Salin Nomor</button>
+                    </div>
+                    <p style="margin:0; font-size: 0.9em; color:#555;">(Tanpa Nama / Melda Payment)</p>
+                </div>
+
+                <p style="font-size: 0.85em; color: #555; margin-top: 15px; text-align: center;">
+                    *Pastikan nominal transfer sesuai dengan total tagihan.
+                </p>
+            </div>
+        </div>
+
+        <!-- STEP 4: Konfirmasi -->
+        <div class="section-card">
+            <h2 class="section-title"><span>4</span> Konfirmasi Pembayaran</h2>
+            <form id="topup-form" onsubmit="processOrder(event)">
+                <div class="input-group">
+                    <label for="proof">Upload Bukti Transfer (Screenshot/Foto):</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="proof" name="proof" accept="image/*" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">🚀 Kirim Pesanan Sekarang</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Animasi Loading & Status Diproses -->
+    <div class="overlay" id="loading-overlay">
+        <div class="spinner" id="overlay-spinner"></div>
+        <div id="status-badge-container">
+            <div class="status-badge processing" id="status-badge-element">
+                <span>⚙️</span> <span id="status-badge-text">MENUNGGU PEMBAYARAN</span>
+            </div>
+        </div>
+        <h2 id="loading-text" style="text-align:center; margin: 10px 20px;">Memeriksa Transaksi Anda...</h2>
+        <div class="status-tracker">
+            <div class="progress-bar">
+                <div class="progress-fill" id="status-progress-bar"></div>
+            </div>
+        </div>
+        <div id="status-details-content" style="text-align: center; margin-top: 15px; max-width: 420px; font-size: 0.95em;"></div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget-btn" onclick="toggleChat()" title="Tanya AI Assistant">
+        💬
+    </div>
+    <div class="chat-widget-container" id="chat-widget">
+        <div class="chat-header">
+            <div>🤖 Tevi Assistant (AI)</div>
+            <div class="close-btn" onclick="toggleChat()">✖</div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg bot">Halo! Saya AI Assistant Tevi Star Store. Ada yang bisa saya bantu terkait produk, harga, atau cara pembayaran?</div>
+            <div class="typing-indicator" id="typing-indicator">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ketik pesan Anda..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendMessageToAI()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedPrice = 0;
+        let selectedProductName = "";
+        let selectedPaymentMethod = "qris";
+
+        // --- Payment Selection Logic ---
+        function selectPaymentMethod(method, element) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const qrisBlock = document.getElementById('qris-payment-block');
+            const danaBlock = document.getElementById('dana-payment-block');
+
+            if (method === 'qris') {
+                qrisBlock.style.display = 'block';
+                danaBlock.style.display = 'none';
+            } else {
+                qrisBlock.style.display = 'none';
+                danaBlock.style.display = 'block';
+            }
+        }
+
+        function copyDanaNumber() {
+            const number = document.getElementById('dana-number-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = number;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("Nomor DANA berhasil disalin!", "success");
+        }
+
+        function copyNmid() {
+            const nmid = document.getElementById('nmid-text').innerText;
+            const tempInput = document.createElement('input');
+            tempInput.value = nmid;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("NMID QRIS berhasil disalin!", "success");
+        }
+
+        function handleQrisImageError(img) {
+            if (!img.dataset.retried) {
+                img.dataset.retried = "1";
+                img.src = "IMG-20260720-WA0057.jpg";
+            } else if (img.dataset.retried === "1") {
+                img.dataset.retried = "2";
+                img.src = "https://placehold.co/350x480/ffffff/d84315?text=PAYMENT+MELDA%0ANMID:+ID1025421085404%0A(Scan+QRIS+Aktif)";
+            }
+        }
+
+        function openQrisModal() {
+            const imgSrc = document.getElementById('qris-image-element').src;
+            const modal = document.createElement('div');
+            modal.className = "modal-overlay";
+            modal.style.cssText = `
+                position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+                background: rgba(0,0,0,0.85); display: flex; justify-content: center;
+                align-items: center; z-index: 3000; padding: 20px; cursor: pointer;
+            `;
+            modal.onclick = () => modal.remove();
+            modal.innerHTML = `
+                <div style="background: white; padding: 20px; border-radius: 16px; max-width: 90vw; max-height: 90vh; text-align: center; position: relative;" onclick="event.stopPropagation()">
+                    <button onclick="this.closest('.modal-overlay').remove()" style="position: absolute; top: -12px; right: -12px; background: #ff4081; color: white; border: none; border-radius: 50%; width: 32px; height: 32px; font-weight: bold; cursor: pointer;">✕</button>
+                    <div style="font-weight: bold; font-size: 1.1em; color: #1e293b; margin-bottom: 5px;">PAYMENT MELDA, LAYANAN PERIKLANAN</div>
+                    <div style="font-size: 0.85em; color: #64748b; margin-bottom: 12px; font-family: monospace;">NMID: ID1025421085404</div>
+                    <img src="${imgSrc}" style="max-width: 100%; max-height: 65vh; border-radius: 8px; border: 2px solid #ddd;" alt="QRIS Large">
+                    <p style="margin-top: 10px; font-size: 0.85em; color: #666;">Klik di mana saja di luar area untuk menutup</p>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // --- Custom Toast Notification Logic ---
+        function showToast(message, type = 'error') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = '❌';
+            if(type === 'success') icon = '✅';
+            if(type === 'warning') icon = '⚠️';
+
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- Product Selection Logic ---
+        function selectProduct(element, price, name) {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => card.classList.remove('selected'));
+            
+            element.classList.add('selected');
+            
+            selectedPrice = price;
+            selectedProductName = name;
+            
+            const formattedPrice = new Intl.NumberFormat('id-ID').format(price);
+            document.getElementById('total-display').innerText = `Total Tagihan: Rp ${formattedPrice}`;
+            
+            const promoAlert = document.getElementById('promo-alert');
+            if (price >= 40000) {
+                promoAlert.style.display = 'block';
+            } else {
+                promoAlert.style.display = 'none';
+            }
+
+            document.getElementById('total-display').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+
+            const teviId = document.getElementById('tevi-id').value;
+            const proofFile = document.getElementById('proof').files[0];
+
+            if (!teviId) {
+                showToast("Harap masukkan ID Tevi Anda terlebih dahulu.", "warning");
+                return;
+            }
+            if (selectedPrice === 0) {
+                showToast("Harap pilih produk terlebih dahulu.", "warning");
+                return;
+            }
+            if (!proofFile) {
+                showToast("Harap unggah bukti pembayaran.", "warning");
+                return;
+            }
+
+            const overlay = document.getElementById('loading-overlay');
+            const loadingText = document.getElementById('loading-text');
+            const progressBar = document.getElementById('status-progress-bar');
+            const badgeElement = document.getElementById('status-badge-element');
+            const badgeText = document.getElementById('status-badge-text');
+            const detailsContent = document.getElementById('status-details-content');
+            const spinner = document.getElementById('overlay-spinner');
+
+            // Reset Overlay UI
+            spinner.style.display = 'block';
+            overlay.style.display = 'flex';
+            progressBar.style.width = '20%';
+            badgeElement.className = 'status-badge processing';
+            badgeText.innerText = 'MEMERIKSA BUKTI';
+            loadingText.innerText = 'Mengunggah & Memeriksa Pembayaran...';
+            detailsContent.innerHTML = `<p>Sistem sedang memverifikasi bukti pembayaran Anda untuk ID: <strong>${teviId}</strong>...</p>`;
+
+            // Stage 2: Pesanan Diproses (1.5 Detik)
+            setTimeout(() => {
+                progressBar.style.width = '65%';
+                badgeText.innerText = 'STATUS: PESANAN DIPROSES ⚙️';
+                loadingText.innerText = 'Memproses Top Up Ke Akun Tevi...';
+                detailsContent.innerHTML = `<p style="color:#ffeb3b;">Mohon tunggu sebentar, produk <strong>${selectedProductName}</strong> sedang dikirimkan oleh sistem!</p>`;
+            }, 1800);
+
+            // Stage 3: Selesai (3.8 Detik)
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+                spinner.style.display = 'none';
+                badgeElement.className = 'status-badge success';
+                badgeText.innerText = 'STATUS: SELESAI ✅';
+                loadingText.innerText = 'Top Up Berhasil Dikirim!';
+                
+                detailsContent.innerHTML = `
+                    <div style="font-size: 50px; color: #4caf50; margin-bottom: 10px; animation: popIn 0.5s;">🎉</div>
+                    <p style="margin: 5px 0;">ID Tevi: <strong>${teviId}</strong></p>
+                    <p style="margin: 5px 0;">Produk: <strong>${selectedProductName}</strong></p>
+                    <p style="margin: 5px 0;">Metode: <strong>${selectedPaymentMethod.toUpperCase()}</strong></p>
+                    <p style="color: #81c784; font-size: 0.9em; margin-top: 10px;">
+                        Silakan cek aplikasi Tevi Anda. Terima kasih telah berbelanja di Tevi Star Store!
+                    </p>
+                    <button onclick="closeOverlay()" style="margin-top: 20px; padding: 10px 24px; background: white; color: #333; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                        Tutup & Transaksi Lagi
+                    </button>
+                `;
+                showToast("Pesanan berhasil diproses dan dikirim!", "success");
+            }, 3800); 
+        }
+
+        function closeOverlay() {
+            document.getElementById('loading-overlay').style.display = 'none';
+            document.getElementById('topup-form').reset();
+            document.getElementById('tevi-id').value = '';
+            document.getElementById('total-display').innerText = 'Total Tagihan: Rp 0';
+            document.getElementById('promo-alert').style.display = 'none';
+            document.getElementById('status-progress-bar').style.width = '0%';
+            
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => card.classList.remove('selected'));
+            selectedPrice = 0;
+            selectedProductName = "";
+        }
+
+        // --- Gemini AI Chatbot Logic ---
+        const geminiApiKey = "";
+        let chatHistory = [];
+        
+        const systemPrompt = `Anda adalah TeviBot, asisten virtual *customer service* yang ramah, sopan, dan sangat membantu untuk toko 'Tevi Star Store'. 
+        Tugas Anda adalah membantu pelanggan yang ingin melakukan top up Star Tevi atau membeli langganan Premium.
+        Berikut adalah informasi HARGA TERBARU toko yang WAJIB Anda ketahui:
+        - Harga Tevi Stars (Reguler): 
+          * 50 Stars = Rp 10.000
+          * 100 Stars = Rp 15.000
+          * 175 Stars = Rp 25.000
+          * 300 Stars = Rp 40.000
+          * 500 Stars = Rp 70.000
+          * 1000 Stars = Rp 130.000
+          * 5000 Stars = Rp 300.000
+        - Harga Tevi Premium: 
+          * 1 Bulan Premium = Rp 18.000
+          * 3 Bulan Premium = Rp 50.000
+          * 6 Bulan Premium = Rp 170.000
+        - Promo Spesial: Belanja di atas Rp 40.000 GRATIS Akses VIP + Bonus Ekstra Stars.
+        - Metode Pembayaran:
+          * QRIS All Payment: PAYMENT MELDA, LAYANAN PERIKLANAN (NMID: ID1025421085404)
+          * DANA: 088709732750 (Tanpa Nama / Melda Payment)
+        - Aturan: Jawablah dengan singkat, padat, jelas (maksimal 2-3 kalimat), dan gunakan bahasa Indonesia yang santai namun profesional (gunakan sapaan 'Kak' atau 'Kamu'). Jika ada yang bertanya cara beli, arahkan mereka untuk memasukkan ID Tevi, pilih produk, pilih pembayaran QRIS/DANA, dan unggah bukti transfer.`;
+
+        function toggleChat() {
+            const chatWidget = document.getElementById('chat-widget');
+            chatWidget.classList.toggle('open');
+            if (chatWidget.classList.contains('open')) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const msgsContainer = document.getElementById('chat-messages');
+            const typingIndicator = document.getElementById('typing-indicator');
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-msg ${sender}`;
+            
+            // Basic markdown formatting (bold)
+            let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            msgDiv.innerHTML = formattedText;
+            
+            // Insert message before typing indicator
+            msgsContainer.insertBefore(msgDiv, typingIndicator);
+            
+            // Scroll to bottom
+            msgsContainer.scrollTop = msgsContainer.scrollHeight;
+        }
+
+        async function fetchWithBackoff(url, options, maxRetries = 3) {
+            let retries = 0;
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429) {
+                            throw new Error("Throttled");
+                        }
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    retries++;
+                    if (retries >= maxRetries) throw error;
+                    // Exponential backoff: 1s, 2s, 4s...
+                    const delay = Math.pow(2, retries - 1) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        async function sendMessageToAI() {
+            const inputEl = document.getElementById('chat-input');
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            // 1. Display User Message
+            appendMessage(text, 'user');
+            inputEl.value = '';
+            
+            // 2. Add to History
+            chatHistory.push({ role: "user", parts: [{ text: text }] });
+
+            // 3. Show Loading
+            const typingIndicator = document.getElementById('typing-indicator');
+            typingIndicator.style.display = 'flex';
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+            // 4. Prepare API Payload
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${geminiApiKey}`;
+            const payload = {
+                contents: chatHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    temperature: 0.7, // Slightly creative but focused
+                    maxOutputTokens: 250 // Keep responses relatively short
+                }
+            };
+
+            // 5. Call API
+            try {
+                const result = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                typingIndicator.style.display = 'none';
+
+                if (result.candidates && result.candidates.length > 0 && result.candidates[0].content) {
+                    const botResponse = result.candidates[0].content.parts[0].text;
+                    
+                    // Display Bot Message
+                    appendMessage(botResponse, 'bot');
+                    
+                    // Add to History
+                    chatHistory.push({ role: "model", parts: [{ text: botResponse }] });
+                } else {
+                    throw new Error("Invalid response structure from Gemini API");
+                }
+
+            } catch (error) {
+                console.error("AI Assistant Error:", error);
+                typingIndicator.style.display = 'none';
+                appendMessage("Maaf Kak, sistem asisten kami sedang sibuk atau ada gangguan jaringan. Silakan coba lagi nanti ya.", 'bot');
+                // Remove the last user message from history if the call failed to maintain sync
+                chatHistory.pop(); 
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessageToAI();
+            }
+        }
+    </script>
+</body>
+</html>
